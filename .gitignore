@@ -1,0 +1,12 @@
+# secrets
+db.properties
+
+# Eclipse and build output
+bin/
+build/
+target/
+.settings/
+.classpath
+.project
+.metadata/
+*.class
