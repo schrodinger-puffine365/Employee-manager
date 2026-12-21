@@ -2,6 +2,12 @@
 
 A dynamic web application built with the **MVC (Model-View-Controller)** architecture, integrating **Servlets, JSP and JDBC** with a MySQL database.
 
+*Advanced Java (BE05000131), Practical 09*
+
+## Aim
+
+Build a dynamic web application following the MVC architecture that integrates Servlets, JSP, and JDBC to maintain an Employee Information Management System.
+
 ## Features
 
 - View all employees in a table
@@ -162,4 +168,32 @@ As per the action, the request is routed to its destination. So both `doGet` and
 
 In `doGet`, a missing action is changed to `list`, which then falls through the switch to the default case. From there the servlet fetches all employees, sets the attribute, and forwards to the JSP.
 
-In `doPost`, a missing action is not changed to `list`, because there is no list case in
+In `doPost`, a missing action is not changed to `list`, because there is no list case in `doPost`. Instead the user is redirected to the list URL. At `employee?action=list` the request arrives at `doGet` and runs the default case. `doPost` has no code that displays a list. It only changes data. Showing the list is `doGet`'s job, so `doPost` hands the user over to `doGet` with a redirect.
+
+## Views
+
+- **`employee-list.jsp`** shows all employees in a table, with an **Add Employee** button and **Edit** and **Delete** buttons on each row. It loops over the list the servlet sends, using JSTL.
+- **`employee-form.jsp`** is used for both adding and editing. When editing, the fields come pre-filled. A hidden `action` field (`insert` or `update`) tells `doPost` what to do, and a hidden `id` field is added only when editing.
+
+## Getting Started
+
+1. **Prerequisites:** JDK, Eclipse IDE for Enterprise Java and Web Developers, Apache Tomcat 10+, and MySQL.
+2. **Create the database:** create a database named `employee` and a table `emp` with the columns listed in the Database section above.
+3. **Configure the connection:** copy `db.properties.example` to `db.properties` in the same folder and fill in your own values.
+
+   | Key | Example value |
+   | --- | --- |
+   | `db.url` | `jdbc:mysql://localhost:3306/employee` |
+   | `db.username` | `root` |
+   | `db.password` | your MySQL password |
+
+   `db.properties` is listed in `.gitignore`, so your password is never committed.
+4. **Check the libraries:** the MySQL Connector/J jar and the Jakarta JSTL jars must be in `src/main/webapp/WEB-INF/lib/`.
+5. **Run:** import the project into Eclipse, then right-click it and choose **Run As → Run on Server**, and select Tomcat.
+6. **Open the app:** `http://localhost:8080/<project-name>/employee`
+
+## Ideas for Extension
+
+- Search or filter employees by name or department
+- Server-side validation with error messages on the form
+- A separate service layer between the controller and the DAO, as in the diagram
