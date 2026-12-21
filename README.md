@@ -2,12 +2,6 @@
 
 A dynamic web application built with the **MVC (Model-View-Controller)** architecture, integrating **Servlets, JSP and JDBC** with a MySQL database.
 
-*Advanced Java (BE05000131), Practical 09*
-
-## Aim
-
-Build a dynamic web application following the MVC architecture that integrates Servlets, JSP, and JDBC to maintain an Employee Information Management System.
-
 ## Features
 
 - View all employees in a table
